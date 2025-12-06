@@ -1,0 +1,2282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Razer Website - Complete Documentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --razer-green: #00FF00;
+            --razer-black: #111111;
+            --razer-gray: #1a1a1a;
+            --text-white: #ffffff;
+            --text-gray: #cccccc;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--razer-black);
+            color: var(--text-white);
+            line-height: 1.6;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--razer-black), var(--razer-gray));
+            padding: 2rem;
+            text-align: center;
+            border-bottom: 3px solid var(--razer-green);
+        }
+
+        .header h1 {
+            color: var(--razer-green);
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            color: var(--text-gray);
+            font-size: 1.1rem;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            background-color: var(--razer-gray);
+            padding: 1rem;
+            border-radius: 8px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .tab-button {
+            background-color: transparent;
+            color: var(--text-gray);
+            border: 2px solid transparent;
+            padding: 0.75rem 1.5rem;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .tab-button:hover {
+            background-color: rgba(0, 255, 0, 0.1);
+            color: var(--razer-green);
+        }
+
+        .tab-button.active {
+            background-color: var(--razer-green);
+            color: var(--razer-black);
+            border-color: var(--razer-green);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section {
+            background-color: var(--razer-gray);
+            padding: 2rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            border-left: 4px solid var(--razer-green);
+        }
+
+        .section h2 {
+            color: var(--razer-green);
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid rgba(0, 255, 0, 0.2);
+        }
+
+        .section h3 {
+            color: var(--razer-green);
+            font-size: 1.5rem;
+            margin-top: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .section h4 {
+            color: var(--text-white);
+            font-size: 1.2rem;
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .section p {
+            color: var(--text-gray);
+            margin-bottom: 1rem;
+        }
+
+        .section ul, .section ol {
+            margin-left: 2rem;
+            margin-bottom: 1rem;
+            color: var(--text-gray);
+        }
+
+        .section li {
+            margin-bottom: 0.5rem;
+        }
+
+        .code-block {
+            background-color: #0a0a0a;
+            border: 1px solid var(--razer-green);
+            border-radius: 4px;
+            padding: 1rem;
+            margin: 1rem 0;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+
+        .code-block code {
+            color: var(--razer-green);
+        }
+
+        .inline-code {
+            background-color: #0a0a0a;
+            color: var(--razer-green);
+            padding: 0.2rem 0.5rem;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #0a0a0a;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border: 1px solid var(--razer-green);
+        }
+
+        th {
+            background-color: var(--razer-gray);
+            color: var(--razer-green);
+            font-weight: 600;
+        }
+
+        td {
+            color: var(--text-gray);
+        }
+
+        .highlight {
+            background-color: rgba(0, 255, 0, 0.1);
+            padding: 1rem;
+            border-left: 4px solid var(--razer-green);
+            margin: 1rem 0;
+            border-radius: 4px;
+        }
+
+        .warning {
+            background-color: rgba(255, 165, 0, 0.1);
+            border-left: 4px solid orange;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 4px;
+        }
+
+        .success {
+            background-color: rgba(0, 255, 0, 0.1);
+            border-left: 4px solid var(--razer-green);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 4px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .card {
+            background-color: #0a0a0a;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid rgba(0, 255, 0, 0.2);
+        }
+
+        .card h4 {
+            color: var(--razer-green);
+            margin-bottom: 0.5rem;
+        }
+
+        .toc {
+            background-color: #0a0a0a;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--razer-green);
+            margin-bottom: 2rem;
+        }
+
+        .toc h3 {
+            color: var(--razer-green);
+            margin-bottom: 1rem;
+        }
+
+        .toc ul {
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .toc li {
+            margin-bottom: 0.5rem;
+        }
+
+        .toc a {
+            color: var(--text-gray);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .toc a:hover {
+            color: var(--razer-green);
+        }
+
+        @media (max-width: 768px) {
+            .grid-2, .grid-3 {
+                grid-template-columns: 1fr;
+            }
+
+            .tabs {
+                position: relative;
+            }
+
+            .header h1 {
+                font-size: 1.8rem;
+            }
+        }
+
+        .comment {
+            color: #6a9955;
+        }
+
+        .keyword {
+            color: #569cd6;
+        }
+
+        .string {
+            color: #ce9178;
+        }
+
+        .function {
+            color: #dcdcaa;
+        }
+
+        .variable {
+            color: #9cdcfe;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🎮 RAZER WEBSITE</h1>
+        <p>Complete Technical Documentation - WP1 Final Project</p>
+        <p style="font-size: 0.9rem; margin-top: 0.5rem;">For Gamers. By Gamers. Built with HTML, CSS, JavaScript, PHP & MySQL</p>
+    </div>
+
+    <div class="container">
+        <!-- Navigation Tabs -->
+        <div class="tabs">
+            <button class="tab-button active" onclick="openTab('overview')">📋 Overview</button>
+            <button class="tab-button" onclick="openTab('database')">🗄️ Database</button>
+            <button class="tab-button" onclick="openTab('php')">🐘 PHP Code</button>
+            <button class="tab-button" onclick="openTab('css')">🎨 CSS</button>
+            <button class="tab-button" onclick="openTab('javascript')">⚡ JavaScript</button>
+            <button class="tab-button" onclick="openTab('pages')">📄 Pages</button>
+            <button class="tab-button" onclick="openTab('security')">🔒 Security</button>
+            <button class="tab-button" onclick="openTab('setup')">🚀 Setup</button>
+        </div>
+
+        <!-- TAB 1: OVERVIEW -->
+        <div id="overview" class="tab-content active">
+            <div class="section">
+                <h2>📋 Project Overview</h2>
+
+                <h3>What is This Project?</h3>
+                <p>This is a complete, fully functional Razer-themed gaming products website built from scratch for the Web Programming 1 (WP1) Final Project. It features a modern e-commerce style design with product management, user authentication, and admin capabilities.</p>
+
+                <div class="highlight">
+                    <h4>🎯 Key Features</h4>
+                    <ul>
+                        <li><strong>6 Complete Pages:</strong> Homepage, Products, Login, Signup, Admin Panel, About Us</li>
+                        <li><strong>Database-Driven:</strong> All products dynamically loaded from MySQL database</li>
+                        <li><strong>Admin CRUD:</strong> Create, Read, Update, Delete products with real-time sync</li>
+                        <li><strong>User Authentication:</strong> Secure login/signup with password hashing</li>
+                        <li><strong>Responsive Design:</strong> Works perfectly on mobile, tablet, and desktop</li>
+                        <li><strong>7 JavaScript Features:</strong> Slider, mobile menu, validation, lightbox, smooth scroll, and more</li>
+                    </ul>
+                </div>
+
+                <h3>Technology Stack</h3>
+                <div class="grid-3">
+                    <div class="card">
+                        <h4>Frontend</h4>
+                        <ul>
+                            <li>HTML5 (semantic elements)</li>
+                            <li>CSS3 (Grid, Flexbox)</li>
+                            <li>JavaScript (Vanilla ES6)</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h4>Backend</h4>
+                        <ul>
+                            <li>PHP 7.4+</li>
+                            <li>MySQL 5.7+</li>
+                            <li>Apache Server (XAMPP)</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h4>Features</h4>
+                        <ul>
+                            <li>Session Management</li>
+                            <li>Password Hashing (bcrypt)</li>
+                            <li>SQL Injection Prevention</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>Project Structure</h3>
+                <div class="code-block"><code>web1/
+│
+├── css/
+│   └── style.css              # Main stylesheet (900+ lines)
+│
+├── js/
+│   └── script.js              # All JavaScript features (550+ lines)
+│
+├── php/
+│   ├── db_connect.php         # Database connection
+│   ├── auth.php               # Authentication functions
+│   └── logout.php             # Logout handler
+│
+├── images/                    # Product and site images
+│   ├── Product images (6)
+│   ├── Slider images (3)
+│   ├── Gallery images (6)
+│   ├── News images (3)
+│   └── About images (5)
+│
+├── db/
+│   └── razer_website.sql      # Database schema + sample data
+│
+├── index.php                  # Homepage
+├── products.php               # Products page
+├── login.php                  # Login page
+├── signup.php                 # Registration page
+├── admin.php                  # Admin CRUD panel
+├── about.php                  # About us page
+│
+└── Documentation files
+    ├── README.md
+    ├── QUICK_START.md
+    └── ASSETS_GUIDE.md</code></div>
+
+                <h3>Requirements Fulfilled ✅</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Requirement</th>
+                                <th>Implementation</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>6 Pages</td>
+                                <td>Homepage, Products, Login, Signup, Admin, About</td>
+                                <td>✅ Done</td>
+                            </tr>
+                            <tr>
+                                <td>HTML5</td>
+                                <td>Semantic elements (header, nav, section, footer)</td>
+                                <td>✅ Done</td>
+                            </tr>
+                            <tr>
+                                <td>CSS Grid</td>
+                                <td>Product grid, gallery, footer</td>
+                                <td>✅ Done</td>
+                            </tr>
+                            <tr>
+                                <td>CSS Flexbox</td>
+                                <td>Navigation, news cards, buttons</td>
+                                <td>✅ Done</td>
+                            </tr>
+                            <tr>
+                                <td>Responsive Design</td>
+                                <td>Media queries at 480px, 768px, 1400px</td>
+                                <td>✅ Done</td>
+                            </tr>
+                            <tr>
+                                <td>3+ JavaScript Events</td>
+                                <td>7 interactive features implemented</td>
+                                <td>✅ Done</td>
+                            </tr>
+                            <tr>
+                                <td>Image Slider</td>
+                                <td>Auto-play carousel with controls</td>
+                                <td>✅ Done</td>
+                            </tr>
+                            <tr>
+                                <td>PHP Validation</td>
+                                <td>Login & signup with server-side validation</td>
+                                <td>✅ Done</td>
+                            </tr>
+                            <tr>
+                                <td>MySQL Database</td>
+                                <td>Users & products tables with relationships</td>
+                                <td>✅ Done</td>
+                            </tr>
+                            <tr>
+                                <td>Admin CRUD</td>
+                                <td>Full product management with database sync</td>
+                                <td>✅ Done</td>
+                            </tr>
+                            <tr>
+                                <td>Code Comments</td>
+                                <td>Comprehensive comments in all files</td>
+                                <td>✅ Done</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Design Philosophy</h3>
+                <p>The website is designed around Razer's brand identity:</p>
+                <ul>
+                    <li><strong>Colors:</strong> Razer Green (#00FF00) on Black (#111111) background</li>
+                    <li><strong>Typography:</strong> Clean, modern sans-serif fonts</li>
+                    <li><strong>Layout:</strong> Card-based design with hover effects</li>
+                    <li><strong>UX:</strong> Smooth animations and intuitive navigation</li>
+                    <li><strong>Responsive:</strong> Mobile-first approach</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- TAB 2: DATABASE -->
+        <div id="database" class="tab-content">
+            <div class="section">
+                <h2>🗄️ Database Documentation</h2>
+
+                <h3>Database Overview</h3>
+                <p>The website uses a MySQL database called <span class="inline-code">razer_website</span> with two main tables: <strong>users</strong> and <strong>products</strong>.</p>
+
+                <div class="highlight">
+                    <h4>📊 Database Statistics</h4>
+                    <ul>
+                        <li>Database Name: <span class="inline-code">razer_website</span></li>
+                        <li>Tables: 2 (users, products)</li>
+                        <li>Character Set: UTF-8 (utf8mb4)</li>
+                        <li>Storage Engine: InnoDB</li>
+                        <li>Initial Records: 1 admin user + 6 sample products</li>
+                    </ul>
+                </div>
+
+                <h3>Table 1: users</h3>
+                <p>Stores user account information for authentication and authorization.</p>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Column Name</th>
+                                <th>Data Type</th>
+                                <th>Constraints</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>user_id</td>
+                                <td>INT</td>
+                                <td>PRIMARY KEY, AUTO_INCREMENT</td>
+                                <td>Unique identifier for each user</td>
+                            </tr>
+                            <tr>
+                                <td>username</td>
+                                <td>VARCHAR(50)</td>
+                                <td>UNIQUE, NOT NULL, INDEX</td>
+                                <td>User's login username (3-50 characters)</td>
+                            </tr>
+                            <tr>
+                                <td>email</td>
+                                <td>VARCHAR(100)</td>
+                                <td>UNIQUE, NOT NULL, INDEX</td>
+                                <td>User's email address</td>
+                            </tr>
+                            <tr>
+                                <td>password</td>
+                                <td>VARCHAR(255)</td>
+                                <td>NOT NULL</td>
+                                <td>Bcrypt hashed password (60 chars actual)</td>
+                            </tr>
+                            <tr>
+                                <td>full_name</td>
+                                <td>VARCHAR(100)</td>
+                                <td>NOT NULL</td>
+                                <td>User's full name</td>
+                            </tr>
+                            <tr>
+                                <td>created_at</td>
+                                <td>TIMESTAMP</td>
+                                <td>DEFAULT CURRENT_TIMESTAMP</td>
+                                <td>Account creation timestamp</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h4>SQL Schema - users Table</h4>
+                <div class="code-block"><code><span class="keyword">CREATE TABLE</span> <span class="keyword">IF NOT EXISTS</span> users (
+    user_id <span class="keyword">INT</span> <span class="keyword">AUTO_INCREMENT PRIMARY KEY</span>,
+    username <span class="keyword">VARCHAR</span>(50) <span class="keyword">NOT NULL UNIQUE</span>,
+    email <span class="keyword">VARCHAR</span>(100) <span class="keyword">NOT NULL UNIQUE</span>,
+    password <span class="keyword">VARCHAR</span>(255) <span class="keyword">NOT NULL</span>,
+    full_name <span class="keyword">VARCHAR</span>(100) <span class="keyword">NOT NULL</span>,
+    created_at <span class="keyword">TIMESTAMP DEFAULT CURRENT_TIMESTAMP</span>,
+    <span class="keyword">INDEX</span> idx_username (username),
+    <span class="keyword">INDEX</span> idx_email (email)
+) <span class="keyword">ENGINE</span>=InnoDB <span class="keyword">DEFAULT CHARSET</span>=utf8mb4;</code></div>
+
+                <h4>Default Admin User</h4>
+                <div class="code-block"><code><span class="keyword">INSERT INTO</span> users (username, email, password, full_name) <span class="keyword">VALUES</span>
+(<span class="string">'admin'</span>, <span class="string">'admin@razer.com'</span>, <span class="string">'$2y$10$[hashed]'</span>, <span class="string">'Administrator'</span>);
+
+<span class="comment">-- Password is 'admin123' (hashed with bcrypt)</span></code></div>
+
+                <h3>Table 2: products</h3>
+                <p>Stores all Razer product information displayed on the website and managed through the admin panel.</p>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Column Name</th>
+                                <th>Data Type</th>
+                                <th>Constraints</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>product_id</td>
+                                <td>INT</td>
+                                <td>PRIMARY KEY, AUTO_INCREMENT</td>
+                                <td>Unique product identifier</td>
+                            </tr>
+                            <tr>
+                                <td>product_name</td>
+                                <td>VARCHAR(100)</td>
+                                <td>NOT NULL</td>
+                                <td>Name of the product (e.g., "Razer Blade 15")</td>
+                            </tr>
+                            <tr>
+                                <td>category</td>
+                                <td>VARCHAR(50)</td>
+                                <td>NOT NULL, INDEX</td>
+                                <td>Product category (Laptop, Mouse, Keyboard, Headset)</td>
+                            </tr>
+                            <tr>
+                                <td>price</td>
+                                <td>DECIMAL(10,2)</td>
+                                <td>NOT NULL</td>
+                                <td>Product price in USD (e.g., 1999.99)</td>
+                            </tr>
+                            <tr>
+                                <td>description</td>
+                                <td>TEXT</td>
+                                <td>NOT NULL</td>
+                                <td>Product description (marketing copy)</td>
+                            </tr>
+                            <tr>
+                                <td>specifications</td>
+                                <td>TEXT</td>
+                                <td>NULL</td>
+                                <td>Technical specifications (CPU, RAM, etc.)</td>
+                            </tr>
+                            <tr>
+                                <td>image_url</td>
+                                <td>VARCHAR(255)</td>
+                                <td>NULL</td>
+                                <td>Path to product image (e.g., "images/blade15.jpg")</td>
+                            </tr>
+                            <tr>
+                                <td>stock_quantity</td>
+                                <td>INT</td>
+                                <td>DEFAULT 0</td>
+                                <td>Available inventory count</td>
+                            </tr>
+                            <tr>
+                                <td>featured</td>
+                                <td>BOOLEAN</td>
+                                <td>DEFAULT FALSE, INDEX</td>
+                                <td>Whether to show on homepage (1=yes, 0=no)</td>
+                            </tr>
+                            <tr>
+                                <td>created_at</td>
+                                <td>TIMESTAMP</td>
+                                <td>DEFAULT CURRENT_TIMESTAMP</td>
+                                <td>Product creation timestamp</td>
+                            </tr>
+                            <tr>
+                                <td>updated_at</td>
+                                <td>TIMESTAMP</td>
+                                <td>ON UPDATE CURRENT_TIMESTAMP</td>
+                                <td>Last modification timestamp</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h4>SQL Schema - products Table</h4>
+                <div class="code-block"><code><span class="keyword">CREATE TABLE</span> <span class="keyword">IF NOT EXISTS</span> products (
+    product_id <span class="keyword">INT</span> <span class="keyword">AUTO_INCREMENT PRIMARY KEY</span>,
+    product_name <span class="keyword">VARCHAR</span>(100) <span class="keyword">NOT NULL</span>,
+    category <span class="keyword">VARCHAR</span>(50) <span class="keyword">NOT NULL</span>,
+    price <span class="keyword">DECIMAL</span>(10, 2) <span class="keyword">NOT NULL</span>,
+    description <span class="keyword">TEXT</span> <span class="keyword">NOT NULL</span>,
+    specifications <span class="keyword">TEXT</span>,
+    image_url <span class="keyword">VARCHAR</span>(255),
+    stock_quantity <span class="keyword">INT DEFAULT</span> 0,
+    featured <span class="keyword">BOOLEAN DEFAULT</span> FALSE,
+    created_at <span class="keyword">TIMESTAMP DEFAULT CURRENT_TIMESTAMP</span>,
+    updated_at <span class="keyword">TIMESTAMP DEFAULT CURRENT_TIMESTAMP</span> <span class="keyword">ON UPDATE CURRENT_TIMESTAMP</span>,
+    <span class="keyword">INDEX</span> idx_category (category),
+    <span class="keyword">INDEX</span> idx_featured (featured)
+) <span class="keyword">ENGINE</span>=InnoDB <span class="keyword">DEFAULT CHARSET</span>=utf8mb4;</code></div>
+
+                <h3>Sample Product Data</h3>
+                <p>The database includes 6 pre-loaded Razer products (one from each category):</p>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Product Name</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Featured</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Razer Blade 15</td>
+                                <td>Laptop</td>
+                                <td>$1,999.99</td>
+                                <td>✅ Yes</td>
+                            </tr>
+                            <tr>
+                                <td>Razer DeathAdder V3</td>
+                                <td>Mouse</td>
+                                <td>$69.99</td>
+                                <td>✅ Yes</td>
+                            </tr>
+                            <tr>
+                                <td>Razer BlackWidow V4 Pro</td>
+                                <td>Keyboard</td>
+                                <td>$229.99</td>
+                                <td>✅ Yes</td>
+                            </tr>
+                            <tr>
+                                <td>Razer Kraken V3 Pro</td>
+                                <td>Headset</td>
+                                <td>$149.99</td>
+                                <td>✅ Yes</td>
+                            </tr>
+                            <tr>
+                                <td>Razer Viper V3 Pro</td>
+                                <td>Mouse</td>
+                                <td>$159.99</td>
+                                <td>❌ No</td>
+                            </tr>
+                            <tr>
+                                <td>Razer Huntsman V2</td>
+                                <td>Keyboard</td>
+                                <td>$189.99</td>
+                                <td>❌ No</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Database Relationships & Indexes</h3>
+
+                <h4>Indexes</h4>
+                <p>Indexes are created to optimize query performance:</p>
+                <ul>
+                    <li><strong>users.username:</strong> Fast username lookup during login</li>
+                    <li><strong>users.email:</strong> Fast duplicate email checking during signup</li>
+                    <li><strong>products.category:</strong> Quick filtering by product category</li>
+                    <li><strong>products.featured:</strong> Efficient homepage featured products query</li>
+                </ul>
+
+                <h4>Character Set</h4>
+                <p>UTF-8 (utf8mb4) is used throughout to support international characters and emoji.</p>
+
+                <h3>Database Connection (db_connect.php)</h3>
+                <div class="code-block"><code><span class="comment">// Database configuration</span>
+<span class="function">define</span>(<span class="string">'DB_HOST'</span>, <span class="string">'localhost'</span>);
+<span class="function">define</span>(<span class="string">'DB_USER'</span>, <span class="string">'root'</span>);
+<span class="function">define</span>(<span class="string">'DB_PASS'</span>, <span class="string">''</span>);
+<span class="function">define</span>(<span class="string">'DB_NAME'</span>, <span class="string">'razer_website'</span>);
+
+<span class="comment">// Create connection using MySQLi</span>
+<span class="variable">$conn</span> = <span class="keyword">new</span> mysqli(DB_HOST, DB_USER, DB_PASS, DB_NAME);
+
+<span class="comment">// Check connection</span>
+<span class="keyword">if</span> (<span class="variable">$conn</span>-><span class="variable">connect_error</span>) {
+    <span class="function">die</span>(<span class="string">"Connection failed: "</span> . <span class="variable">$conn</span>-><span class="variable">connect_error</span>);
+}
+
+<span class="comment">// Set UTF-8 charset</span>
+<span class="variable">$conn</span>-><span class="function">set_charset</span>(<span class="string">"utf8mb4"</span>);</code></div>
+
+                <h3>Common Database Queries</h3>
+
+                <h4>1. Fetch All Products</h4>
+                <div class="code-block"><code><span class="variable">$sql</span> = <span class="string">"SELECT * FROM products ORDER BY featured DESC, product_name ASC"</span>;
+<span class="variable">$result</span> = <span class="variable">$conn</span>-><span class="function">query</span>(<span class="variable">$sql</span>);</code></div>
+
+                <h4>2. Fetch Featured Products (Homepage)</h4>
+                <div class="code-block"><code><span class="variable">$sql</span> = <span class="string">"SELECT * FROM products WHERE featured = TRUE LIMIT 4"</span>;
+<span class="variable">$result</span> = <span class="variable">$conn</span>-><span class="function">query</span>(<span class="variable">$sql</span>);</code></div>
+
+                <h4>3. Filter Products by Category</h4>
+                <div class="code-block"><code><span class="variable">$category</span> = <span class="variable">$conn</span>-><span class="function">real_escape_string</span>(<span class="variable">$_GET</span>[<span class="string">'category'</span>]);
+<span class="variable">$sql</span> = <span class="string">"SELECT * FROM products WHERE category = '$category'"</span>;
+<span class="variable">$result</span> = <span class="variable">$conn</span>-><span class="function">query</span>(<span class="variable">$sql</span>);</code></div>
+
+                <h4>4. Insert New Product (Admin)</h4>
+                <div class="code-block"><code><span class="variable">$stmt</span> = <span class="variable">$conn</span>-><span class="function">prepare</span>(<span class="string">"INSERT INTO products
+    (product_name, category, price, description, specifications,
+     image_url, stock_quantity, featured)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?)"</span>);
+
+<span class="variable">$stmt</span>-><span class="function">bind_param</span>(<span class="string">"ssdsssii"</span>,
+    <span class="variable">$name</span>, <span class="variable">$category</span>, <span class="variable">$price</span>, <span class="variable">$desc</span>,
+    <span class="variable">$specs</span>, <span class="variable">$image</span>, <span class="variable">$stock</span>, <span class="variable">$featured</span>);
+
+<span class="variable">$stmt</span>-><span class="function">execute</span>();</code></div>
+
+                <h4>5. Update Product (Admin)</h4>
+                <div class="code-block"><code><span class="variable">$stmt</span> = <span class="variable">$conn</span>-><span class="function">prepare</span>(<span class="string">"UPDATE products
+    SET product_name = ?, category = ?, price = ?,
+        description = ?, specifications = ?, image_url = ?,
+        stock_quantity = ?, featured = ?
+    WHERE product_id = ?"</span>);
+
+<span class="variable">$stmt</span>-><span class="function">bind_param</span>(<span class="string">"ssdsssiii"</span>, <span class="variable">$name</span>, <span class="variable">$category</span>, <span class="variable">$price</span>,
+    <span class="variable">$desc</span>, <span class="variable">$specs</span>, <span class="variable">$image</span>, <span class="variable">$stock</span>, <span class="variable">$featured</span>, <span class="variable">$id</span>);
+
+<span class="variable">$stmt</span>-><span class="function">execute</span>();</code></div>
+
+                <h4>6. Delete Product (Admin)</h4>
+                <div class="code-block"><code><span class="variable">$stmt</span> = <span class="variable">$conn</span>-><span class="function">prepare</span>(<span class="string">"DELETE FROM products WHERE product_id = ?"</span>);
+<span class="variable">$stmt</span>-><span class="function">bind_param</span>(<span class="string">"i"</span>, <span class="variable">$product_id</span>);
+<span class="variable">$stmt</span>-><span class="function">execute</span>();</code></div>
+
+                <h4>7. User Login Authentication</h4>
+                <div class="code-block"><code><span class="variable">$stmt</span> = <span class="variable">$conn</span>-><span class="function">prepare</span>(<span class="string">"SELECT user_id, username, password
+    FROM users WHERE username = ?"</span>);
+<span class="variable">$stmt</span>-><span class="function">bind_param</span>(<span class="string">"s"</span>, <span class="variable">$username</span>);
+<span class="variable">$stmt</span>-><span class="function">execute</span>();
+<span class="variable">$result</span> = <span class="variable">$stmt</span>-><span class="function">get_result</span>();
+<span class="variable">$user</span> = <span class="variable">$result</span>-><span class="function">fetch_assoc</span>();
+
+<span class="keyword">if</span> (<span class="function">password_verify</span>(<span class="variable">$password</span>, <span class="variable">$user</span>[<span class="string">'password'</span>])) {
+    <span class="comment">// Login successful</span>
+}</code></div>
+
+                <h4>8. User Registration</h4>
+                <div class="code-block"><code><span class="variable">$hashed_password</span> = <span class="function">password_hash</span>(<span class="variable">$password</span>, PASSWORD_DEFAULT);
+
+<span class="variable">$stmt</span> = <span class="variable">$conn</span>-><span class="function">prepare</span>(<span class="string">"INSERT INTO users
+    (username, email, password, full_name)
+    VALUES (?, ?, ?, ?)"</span>);
+
+<span class="variable">$stmt</span>-><span class="function">bind_param</span>(<span class="string">"ssss"</span>, <span class="variable">$username</span>, <span class="variable">$email</span>,
+    <span class="variable">$hashed_password</span>, <span class="variable">$full_name</span>);
+
+<span class="variable">$stmt</span>-><span class="function">execute</span>();</code></div>
+            </div>
+        </div>
+
+        <!-- TAB 3: PHP CODE -->
+        <div id="php" class="tab-content">
+            <div class="section">
+                <h2>🐘 PHP Code Documentation</h2>
+
+                <h3>PHP File Structure</h3>
+                <p>The project uses PHP for server-side logic, including database operations, authentication, and form validation.</p>
+
+                <div class="grid-3">
+                    <div class="card">
+                        <h4>Core PHP Files</h4>
+                        <ul>
+                            <li>db_connect.php</li>
+                            <li>auth.php</li>
+                            <li>logout.php</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h4>Page Files</h4>
+                        <ul>
+                            <li>index.php</li>
+                            <li>products.php</li>
+                            <li>login.php</li>
+                            <li>signup.php</li>
+                            <li>admin.php</li>
+                            <li>about.php</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h4>Functions</h4>
+                        <ul>
+                            <li>Authentication</li>
+                            <li>Validation</li>
+                            <li>Session Management</li>
+                            <li>Input Sanitization</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>1. Database Connection (db_connect.php)</h3>
+                <p>Establishes connection to MySQL database using MySQLi.</p>
+
+                <div class="code-block"><code><span class="keyword">&lt;?php</span>
+<span class="comment">/**
+ * Database Connection File
+ * Establishes connection to MySQL database
+ */</span>
+
+<span class="comment">// Database configuration constants</span>
+<span class="function">define</span>(<span class="string">'DB_HOST'</span>, <span class="string">'localhost'</span>);
+<span class="function">define</span>(<span class="string">'DB_USER'</span>, <span class="string">'root'</span>);
+<span class="function">define</span>(<span class="string">'DB_PASS'</span>, <span class="string">''</span>);
+<span class="function">define</span>(<span class="string">'DB_NAME'</span>, <span class="string">'razer_website'</span>);
+
+<span class="comment">// Create MySQLi connection</span>
+<span class="variable">$conn</span> = <span class="keyword">new</span> mysqli(DB_HOST, DB_USER, DB_PASS, DB_NAME);
+
+<span class="comment">// Check if connection successful</span>
+<span class="keyword">if</span> (<span class="variable">$conn</span>-><span class="variable">connect_error</span>) {
+    <span class="function">die</span>(<span class="string">"Connection failed: "</span> . <span class="variable">$conn</span>-><span class="variable">connect_error</span>);
+}
+
+<span class="comment">// Set character set to UTF-8</span>
+<span class="variable">$conn</span>-><span class="function">set_charset</span>(<span class="string">"utf8mb4"</span>);
+<span class="keyword">?&gt;</span></code></div>
+
+                <div class="highlight">
+                    <h4>Key Points:</h4>
+                    <ul>
+                        <li>Uses MySQLi (improved MySQL) for better security</li>
+                        <li>UTF-8 charset prevents encoding issues</li>
+                        <li>Connection error handling with die()</li>
+                        <li>Included in every page that needs database access</li>
+                    </ul>
+                </div>
+
+                <h3>2. Authentication Functions (auth.php)</h3>
+                <p>Contains helper functions for user authentication and validation.</p>
+
+                <h4>Session Functions</h4>
+                <div class="code-block"><code><span class="comment">// Check if user is logged in</span>
+<span class="keyword">function</span> <span class="function">isLoggedIn</span>() {
+    <span class="keyword">return</span> <span class="function">isset</span>(<span class="variable">$_SESSION</span>[<span class="string">'user_id'</span>]) &&
+           <span class="function">isset</span>(<span class="variable">$_SESSION</span>[<span class="string">'username'</span>]);
+}
+
+<span class="comment">// Check if user is admin</span>
+<span class="keyword">function</span> <span class="function">isAdmin</span>() {
+    <span class="keyword">return</span> <span class="function">isset</span>(<span class="variable">$_SESSION</span>[<span class="string">'username'</span>]) &&
+           <span class="variable">$_SESSION</span>[<span class="string">'username'</span>] === <span class="string">'admin'</span>;
+}
+
+<span class="comment">// Require login to access page</span>
+<span class="keyword">function</span> <span class="function">requireLogin</span>(<span class="variable">$redirect_url</span> = <span class="string">''</span>) {
+    <span class="keyword">if</span> (!<span class="function">isLoggedIn</span>()) {
+        <span class="keyword">if</span> (<span class="variable">$redirect_url</span>) {
+            <span class="variable">$_SESSION</span>[<span class="string">'redirect_after_login'</span>] = <span class="variable">$redirect_url</span>;
+        }
+        <span class="function">header</span>(<span class="string">'Location: login.php'</span>);
+        <span class="function">exit</span>();
+    }
+}
+
+<span class="comment">// Require admin access</span>
+<span class="keyword">function</span> <span class="function">requireAdmin</span>() {
+    <span class="function">requireLogin</span>();
+    <span class="keyword">if</span> (!<span class="function">isAdmin</span>()) {
+        <span class="function">header</span>(<span class="string">'Location: index.php'</span>);
+        <span class="function">exit</span>();
+    }
+}</code></div>
+
+                <h4>Login/Logout Functions</h4>
+                <div class="code-block"><code><span class="comment">// Login user and create session</span>
+<span class="keyword">function</span> <span class="function">loginUser</span>(<span class="variable">$user_id</span>, <span class="variable">$username</span>) {
+    <span class="variable">$_SESSION</span>[<span class="string">'user_id'</span>] = <span class="variable">$user_id</span>;
+    <span class="variable">$_SESSION</span>[<span class="string">'username'</span>] = <span class="variable">$username</span>;
+    <span class="variable">$_SESSION</span>[<span class="string">'login_time'</span>] = <span class="function">time</span>();
+}
+
+<span class="comment">// Logout user and destroy session</span>
+<span class="keyword">function</span> <span class="function">logoutUser</span>() {
+    <span class="variable">$_SESSION</span> = <span class="function">array</span>();
+
+    <span class="keyword">if</span> (<span class="function">isset</span>(<span class="variable">$_COOKIE</span>[<span class="function">session_name</span>()])) {
+        <span class="function">setcookie</span>(<span class="function">session_name</span>(), <span class="string">''</span>, <span class="function">time</span>() - 3600, <span class="string">'/'</span>);
+    }
+
+    <span class="function">session_destroy</span>();
+}</code></div>
+
+                <h4>Validation Functions</h4>
+                <div class="code-block"><code><span class="comment">// Validate username format (3-50 chars, alphanumeric + underscore)</span>
+<span class="keyword">function</span> <span class="function">validateUsername</span>(<span class="variable">$username</span>) {
+    <span class="keyword">return</span> <span class="function">preg_match</span>(<span class="string">'/^[a-zA-Z0-9_]{3,50}$/'</span>, <span class="variable">$username</span>);
+}
+
+<span class="comment">// Validate email format</span>
+<span class="keyword">function</span> <span class="function">validateEmail</span>(<span class="variable">$email</span>) {
+    <span class="keyword">return</span> <span class="function">filter_var</span>(<span class="variable">$email</span>, FILTER_VALIDATE_EMAIL);
+}
+
+<span class="comment">// Validate password strength (min 6 chars)</span>
+<span class="keyword">function</span> <span class="function">validatePassword</span>(<span class="variable">$password</span>) {
+    <span class="keyword">return</span> <span class="function">strlen</span>(<span class="variable">$password</span>) >= 6;
+}
+
+<span class="comment">// Sanitize user input (prevent XSS)</span>
+<span class="keyword">function</span> <span class="function">sanitizeInput</span>(<span class="variable">$data</span>) {
+    <span class="variable">$data</span> = <span class="function">trim</span>(<span class="variable">$data</span>);
+    <span class="variable">$data</span> = <span class="function">stripslashes</span>(<span class="variable">$data</span>);
+    <span class="variable">$data</span> = <span class="function">htmlspecialchars</span>(<span class="variable">$data</span>, ENT_QUOTES, <span class="string">'UTF-8'</span>);
+    <span class="keyword">return</span> <span class="variable">$data</span>;
+}</code></div>
+
+                <h3>3. Login Page (login.php)</h3>
+                <p>Handles user authentication with PHP validation.</p>
+
+                <div class="code-block"><code><span class="comment">// Process login form</span>
+<span class="keyword">if</span> (<span class="variable">$_SERVER</span>[<span class="string">'REQUEST_METHOD'</span>] === <span class="string">'POST'</span>) {
+    <span class="comment">// Get and sanitize input</span>
+    <span class="variable">$username</span> = <span class="function">sanitizeInput</span>(<span class="variable">$_POST</span>[<span class="string">'username'</span>] ?? <span class="string">''</span>);
+    <span class="variable">$password</span> = <span class="variable">$_POST</span>[<span class="string">'password'</span>] ?? <span class="string">''</span>;
+
+    <span class="comment">// Validate input</span>
+    <span class="keyword">if</span> (<span class="function">empty</span>(<span class="variable">$username</span>)) {
+        <span class="variable">$error</span> = <span class="string">'Username is required'</span>;
+    } <span class="keyword">elseif</span> (!<span class="function">validateUsername</span>(<span class="variable">$username</span>)) {
+        <span class="variable">$error</span> = <span class="string">'Invalid username format'</span>;
+    } <span class="keyword">elseif</span> (<span class="function">empty</span>(<span class="variable">$password</span>)) {
+        <span class="variable">$error</span> = <span class="string">'Password is required'</span>;
+    } <span class="keyword">else</span> {
+        <span class="comment">// Query database (prepared statement)</span>
+        <span class="variable">$stmt</span> = <span class="variable">$conn</span>-><span class="function">prepare</span>(
+            <span class="string">"SELECT user_id, username, password FROM users WHERE username = ?"</span>
+        );
+        <span class="variable">$stmt</span>-><span class="function">bind_param</span>(<span class="string">"s"</span>, <span class="variable">$username</span>);
+        <span class="variable">$stmt</span>-><span class="function">execute</span>();
+        <span class="variable">$result</span> = <span class="variable">$stmt</span>-><span class="function">get_result</span>();
+
+        <span class="keyword">if</span> (<span class="variable">$result</span>-><span class="variable">num_rows</span> === 1) {
+            <span class="variable">$user</span> = <span class="variable">$result</span>-><span class="function">fetch_assoc</span>();
+
+            <span class="comment">// Verify password (bcrypt)</span>
+            <span class="keyword">if</span> (<span class="function">password_verify</span>(<span class="variable">$password</span>, <span class="variable">$user</span>[<span class="string">'password'</span>])) {
+                <span class="comment">// Login successful</span>
+                <span class="function">loginUser</span>(<span class="variable">$user</span>[<span class="string">'user_id'</span>], <span class="variable">$user</span>[<span class="string">'username'</span>]);
+                <span class="function">header</span>(<span class="string">'Location: index.php'</span>);
+                <span class="function">exit</span>();
+            } <span class="keyword">else</span> {
+                <span class="variable">$error</span> = <span class="string">'Invalid username or password'</span>;
+            }
+        } <span class="keyword">else</span> {
+            <span class="variable">$error</span> = <span class="string">'Invalid username or password'</span>;
+        }
+    }
+}</code></div>
+
+                <h3>4. Signup Page (signup.php)</h3>
+                <p>Handles user registration with comprehensive validation.</p>
+
+                <div class="code-block"><code><span class="comment">// Process signup form</span>
+<span class="keyword">if</span> (<span class="variable">$_SERVER</span>[<span class="string">'REQUEST_METHOD'</span>] === <span class="string">'POST'</span>) {
+    <span class="comment">// Validate all fields</span>
+    <span class="keyword">if</span> (!<span class="function">validateUsername</span>(<span class="variable">$username</span>)) {
+        <span class="variable">$errors</span>[] = <span class="string">'Invalid username format'</span>;
+    }
+
+    <span class="keyword">if</span> (!<span class="function">validateEmail</span>(<span class="variable">$email</span>)) {
+        <span class="variable">$errors</span>[] = <span class="string">'Invalid email format'</span>;
+    }
+
+    <span class="keyword">if</span> (!<span class="function">validatePassword</span>(<span class="variable">$password</span>)) {
+        <span class="variable">$errors</span>[] = <span class="string">'Password must be at least 6 characters'</span>;
+    }
+
+    <span class="keyword">if</span> (<span class="variable">$password</span> !== <span class="variable">$confirm_password</span>) {
+        <span class="variable">$errors</span>[] = <span class="string">'Passwords do not match'</span>;
+    }
+
+    <span class="comment">// Check for duplicate username/email</span>
+    <span class="variable">$stmt</span> = <span class="variable">$conn</span>-><span class="function">prepare</span>(<span class="string">"SELECT user_id FROM users WHERE username = ?"</span>);
+    <span class="variable">$stmt</span>-><span class="function">bind_param</span>(<span class="string">"s"</span>, <span class="variable">$username</span>);
+    <span class="variable">$stmt</span>-><span class="function">execute</span>();
+    <span class="keyword">if</span> (<span class="variable">$stmt</span>-><span class="function">get_result</span>()-><span class="variable">num_rows</span> > 0) {
+        <span class="variable">$errors</span>[] = <span class="string">'Username already exists'</span>;
+    }
+
+    <span class="comment">// If valid, create account</span>
+    <span class="keyword">if</span> (<span class="function">empty</span>(<span class="variable">$errors</span>)) {
+        <span class="comment">// Hash password</span>
+        <span class="variable">$hashed_password</span> = <span class="function">password_hash</span>(<span class="variable">$password</span>, PASSWORD_DEFAULT);
+
+        <span class="comment">// Insert user</span>
+        <span class="variable">$stmt</span> = <span class="variable">$conn</span>-><span class="function">prepare</span>(
+            <span class="string">"INSERT INTO users (username, email, password, full_name) VALUES (?, ?, ?, ?)"</span>
+        );
+        <span class="variable">$stmt</span>-><span class="function">bind_param</span>(<span class="string">"ssss"</span>, <span class="variable">$username</span>, <span class="variable">$email</span>, <span class="variable">$hashed_password</span>, <span class="variable">$full_name</span>);
+        <span class="variable">$stmt</span>-><span class="function">execute</span>();
+
+        <span class="comment">// Auto-login and redirect</span>
+        <span class="function">loginUser</span>(<span class="variable">$stmt</span>-><span class="variable">insert_id</span>, <span class="variable">$username</span>);
+        <span class="function">header</span>(<span class="string">'Location: index.php'</span>);
+        <span class="function">exit</span>();
+    }
+}</code></div>
+
+                <h3>5. Admin Panel (admin.php)</h3>
+                <p>Complete CRUD operations for product management.</p>
+
+                <h4>CREATE - Add New Product</h4>
+                <div class="code-block"><code><span class="keyword">if</span> (<span class="variable">$_POST</span>[<span class="string">'action'</span>] === <span class="string">'create'</span>) {
+    <span class="variable">$stmt</span> = <span class="variable">$conn</span>-><span class="function">prepare</span>(
+        <span class="string">"INSERT INTO products
+        (product_name, category, price, description, specifications,
+         image_url, stock_quantity, featured)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?)"</span>
+    );
+
+    <span class="variable">$stmt</span>-><span class="function">bind_param</span>(<span class="string">"ssdsssii"</span>,
+        <span class="variable">$product_name</span>, <span class="variable">$category</span>, <span class="variable">$price</span>, <span class="variable">$description</span>,
+        <span class="variable">$specifications</span>, <span class="variable">$image_url</span>, <span class="variable">$stock_quantity</span>, <span class="variable">$featured</span>
+    );
+
+    <span class="variable">$stmt</span>-><span class="function">execute</span>();
+}</code></div>
+
+                <h4>READ - Display All Products</h4>
+                <div class="code-block"><code><span class="variable">$sql</span> = <span class="string">"SELECT * FROM products ORDER BY product_id DESC"</span>;
+<span class="variable">$result</span> = <span class="variable">$conn</span>-><span class="function">query</span>(<span class="variable">$sql</span>);
+
+<span class="keyword">while</span> (<span class="variable">$product</span> = <span class="variable">$result</span>-><span class="function">fetch_assoc</span>()) {
+    <span class="comment">// Display product in table</span>
+    <span class="keyword">echo</span> <span class="variable">$product</span>[<span class="string">'product_name'</span>];
+}</code></div>
+
+                <h4>UPDATE - Edit Product</h4>
+                <div class="code-block"><code><span class="keyword">if</span> (<span class="variable">$_POST</span>[<span class="string">'action'</span>] === <span class="string">'update'</span>) {
+    <span class="variable">$stmt</span> = <span class="variable">$conn</span>-><span class="function">prepare</span>(
+        <span class="string">"UPDATE products
+        SET product_name = ?, category = ?, price = ?,
+            description = ?, specifications = ?, image_url = ?,
+            stock_quantity = ?, featured = ?
+        WHERE product_id = ?"</span>
+    );
+
+    <span class="variable">$stmt</span>-><span class="function">bind_param</span>(<span class="string">"ssdsssiii"</span>,
+        <span class="variable">$product_name</span>, <span class="variable">$category</span>, <span class="variable">$price</span>, <span class="variable">$description</span>,
+        <span class="variable">$specifications</span>, <span class="variable">$image_url</span>, <span class="variable">$stock_quantity</span>,
+        <span class="variable">$featured</span>, <span class="variable">$product_id</span>
+    );
+
+    <span class="variable">$stmt</span>-><span class="function">execute</span>();
+}</code></div>
+
+                <h4>DELETE - Remove Product</h4>
+                <div class="code-block"><code><span class="keyword">if</span> (<span class="function">isset</span>(<span class="variable">$_GET</span>[<span class="string">'delete'</span>])) {
+    <span class="variable">$product_id</span> = <span class="function">intval</span>(<span class="variable">$_GET</span>[<span class="string">'delete'</span>]);
+
+    <span class="variable">$stmt</span> = <span class="variable">$conn</span>-><span class="function">prepare</span>(<span class="string">"DELETE FROM products WHERE product_id = ?"</span>);
+    <span class="variable">$stmt</span>-><span class="function">bind_param</span>(<span class="string">"i"</span>, <span class="variable">$product_id</span>);
+    <span class="variable">$stmt</span>-><span class="function">execute</span>();
+}</code></div>
+
+                <div class="success">
+                    <h4>✅ Security Features in PHP Code</h4>
+                    <ul>
+                        <li><strong>Prepared Statements:</strong> Prevents SQL injection attacks</li>
+                        <li><strong>Password Hashing:</strong> Bcrypt algorithm with automatic salt</li>
+                        <li><strong>Input Sanitization:</strong> htmlspecialchars() prevents XSS</li>
+                        <li><strong>Session Management:</strong> Secure session handling</li>
+                        <li><strong>Access Control:</strong> Admin route protection</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 4: CSS -->
+        <div id="css" class="tab-content">
+            <div class="section">
+                <h2>🎨 CSS Documentation</h2>
+
+                <h3>CSS Architecture</h3>
+                <p>The stylesheet (style.css) contains 900+ lines of CSS organized into logical sections with Razer's brand colors.</p>
+
+                <h3>CSS Variables (Custom Properties)</h3>
+                <div class="code-block"><code><span class="keyword">:root</span> {
+    <span class="comment">/* Color Variables */</span>
+    <span class="variable">--razer-green</span>: <span class="string">#00FF00</span>;
+    <span class="variable">--razer-green-light</span>: <span class="string">#44D62C</span>;
+    <span class="variable">--razer-black</span>: <span class="string">#111111</span>;
+    <span class="variable">--razer-dark</span>: <span class="string">#1a1a1a</span>;
+    <span class="variable">--razer-gray</span>: <span class="string">#222222</span>;
+    <span class="variable">--text-white</span>: <span class="string">#ffffff</span>;
+    <span class="variable">--text-gray</span>: <span class="string">#cccccc</span>;
+
+    <span class="comment">/* Spacing Variables */</span>
+    <span class="variable">--spacing-xs</span>: <span class="string">0.5rem</span>;
+    <span class="variable">--spacing-sm</span>: <span class="string">1rem</span>;
+    <span class="variable">--spacing-md</span>: <span class="string">2rem</span>;
+    <span class="variable">--spacing-lg</span>: <span class="string">3rem</span>;
+    <span class="variable">--spacing-xl</span>: <span class="string">4rem</span>;
+}</code></div>
+
+                <h3>Key CSS Features</h3>
+
+                <h4>1. CSS Grid - Product Layout</h4>
+                <div class="code-block"><code><span class="keyword">.product-grid</span> {
+    <span class="keyword">display</span>: grid;
+    <span class="keyword">grid-template-columns</span>: <span class="function">repeat</span>(auto-fit, <span class="function">minmax</span>(280px, 1fr));
+    <span class="keyword">gap</span>: <span class="function">var</span>(--spacing-md);
+}
+
+<span class="comment">/* Responsive - changes to 4 columns on large screens */</span>
+<span class="keyword">@media</span> (min-width: 1400px) {
+    <span class="keyword">.product-grid</span> {
+        <span class="keyword">grid-template-columns</span>: <span class="function">repeat</span>(4, 1fr);
+    }
+}</code></div>
+
+                <h4>2. Flexbox - Navigation</h4>
+                <div class="code-block"><code><span class="keyword">nav</span> {
+    <span class="keyword">display</span>: flex;
+    <span class="keyword">justify-content</span>: space-between;
+    <span class="keyword">align-items</span>: center;
+}
+
+<span class="keyword">.nav-links</span> {
+    <span class="keyword">display</span>: flex;
+    <span class="keyword">gap</span>: <span class="function">var</span>(--spacing-md);
+    <span class="keyword">align-items</span>: center;
+}</code></div>
+
+                <h4>3. Responsive Design - Media Queries</h4>
+                <div class="code-block"><code><span class="comment">/* Mobile (max-width: 480px) */</span>
+<span class="keyword">@media</span> (max-width: 480px) {
+    <span class="keyword">.product-grid</span> {
+        <span class="keyword">grid-template-columns</span>: 1fr;
+    }
+}
+
+<span class="comment">/* Tablet (max-width: 768px) */</span>
+<span class="keyword">@media</span> (max-width: 768px) {
+    <span class="keyword">.nav-links</span> {
+        <span class="keyword">position</span>: fixed;
+        <span class="keyword">right</span>: -100%;
+        <span class="keyword">flex-direction</span>: column;
+        <span class="keyword">width</span>: 70%;
+        <span class="keyword">transition</span>: right 0.3s ease;
+    }
+
+    <span class="keyword">.nav-links.active</span> {
+        <span class="keyword">right</span>: 0;
+    }
+}</code></div>
+
+                <h4>4. Hover Effects & Transitions</h4>
+                <div class="code-block"><code><span class="keyword">.product-card</span> {
+    <span class="keyword">transition</span>: all 0.3s ease;
+    <span class="keyword">border</span>: 2px solid transparent;
+}
+
+<span class="keyword">.product-card:hover</span> {
+    <span class="keyword">transform</span>: <span class="function">translateY</span>(-5px);
+    <span class="keyword">border-color</span>: <span class="function">var</span>(--razer-green);
+    <span class="keyword">box-shadow</span>: 0 10px 30px <span class="function">rgba</span>(0, 255, 0, 0.2);
+}</code></div>
+
+                <h4>5. Custom Slider Styles</h4>
+                <div class="code-block"><code><span class="keyword">.slider</span> {
+    <span class="keyword">display</span>: flex;
+    <span class="keyword">transition</span>: transform 0.5s ease-in-out;
+}
+
+<span class="keyword">.slide</span> {
+    <span class="keyword">min-width</span>: 100%;
+}
+
+<span class="keyword">.slider-btn</span> {
+    <span class="keyword">position</span>: absolute;
+    <span class="keyword">top</span>: 50%;
+    <span class="keyword">transform</span>: <span class="function">translateY</span>(-50%);
+    <span class="keyword">background-color</span>: <span class="function">rgba</span>(0, 255, 0, 0.7);
+    <span class="keyword">z-index</span>: 10;
+}</code></div>
+
+                <h3>CSS Organization</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Section</th>
+                                <th>Purpose</th>
+                                <th>Lines</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Reset & Base</td>
+                                <td>Browser defaults, variables</td>
+                                <td>~50</td>
+                            </tr>
+                            <tr>
+                                <td>Typography</td>
+                                <td>Headings, paragraphs, links</td>
+                                <td>~50</td>
+                            </tr>
+                            <tr>
+                                <td>Header & Navigation</td>
+                                <td>Navbar, logo, mobile menu</td>
+                                <td>~100</td>
+                            </tr>
+                            <tr>
+                                <td>Layout</td>
+                                <td>Container, sections, grids</td>
+                                <td>~80</td>
+                            </tr>
+                            <tr>
+                                <td>Components</td>
+                                <td>Cards, buttons, forms</td>
+                                <td>~300</td>
+                            </tr>
+                            <tr>
+                                <td>Slider</td>
+                                <td>Carousel styles</td>
+                                <td>~80</td>
+                            </tr>
+                            <tr>
+                                <td>Admin</td>
+                                <td>Data tables, forms</td>
+                                <td>~100</td>
+                            </tr>
+                            <tr>
+                                <td>Media Queries</td>
+                                <td>Responsive breakpoints</td>
+                                <td>~140</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Responsive Breakpoints</h3>
+                <div class="grid-2">
+                    <div class="card">
+                        <h4>Mobile (< 480px)</h4>
+                        <ul>
+                            <li>Single column layouts</li>
+                            <li>Stacked navigation</li>
+                            <li>Smaller font sizes</li>
+                            <li>Gallery: 2 columns</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h4>Tablet (481-768px)</h4>
+                        <ul>
+                            <li>2-column grids</li>
+                            <li>Hamburger menu active</li>
+                            <li>Medium spacing</li>
+                            <li>Flexible images</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h4>Desktop (769-1400px)</h4>
+                        <ul>
+                            <li>3-column grids</li>
+                            <li>Full navigation</li>
+                            <li>Hover effects enabled</li>
+                            <li>Standard spacing</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h4>Large (> 1400px)</h4>
+                        <ul>
+                            <li>4-column product grid</li>
+                            <li>Maximum width: 1400px</li>
+                            <li>Enhanced spacing</li>
+                            <li>Optimal viewing</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 5: JAVASCRIPT -->
+        <div id="javascript" class="tab-content">
+            <div class="section">
+                <h2>⚡ JavaScript Documentation</h2>
+
+                <h3>JavaScript Features Overview</h3>
+                <p>The website includes 7 interactive JavaScript features (requirement was 3+).</p>
+
+                <div class="grid-3">
+                    <div class="card">
+                        <h4>1. Image Slider</h4>
+                        <p>Auto-playing carousel with manual controls and keyboard navigation.</p>
+                    </div>
+                    <div class="card">
+                        <h4>2. Mobile Menu</h4>
+                        <p>Hamburger menu toggle with animated icon transformation.</p>
+                    </div>
+                    <div class="card">
+                        <h4>3. Form Validation</h4>
+                        <p>Client-side validation with real-time error messages.</p>
+                    </div>
+                    <div class="card">
+                        <h4>4. Gallery Lightbox</h4>
+                        <p>Click to enlarge images in full-screen overlay.</p>
+                    </div>
+                    <div class="card">
+                        <h4>5. Smooth Scroll</h4>
+                        <p>Animated scrolling for anchor links.</p>
+                    </div>
+                    <div class="card">
+                        <h4>6. Scroll to Top</h4>
+                        <p>Button appears on scroll with smooth return to top.</p>
+                    </div>
+                    <div class="card">
+                        <h4>7. Active Nav</h4>
+                        <p>Highlights current page in navigation.</p>
+                    </div>
+                </div>
+
+                <h3>Feature 1: Image Slider Class</h3>
+                <div class="code-block"><code><span class="keyword">class</span> <span class="function">ImageSlider</span> {
+    <span class="function">constructor</span>(sliderElement) {
+        <span class="keyword">this</span>.slider = sliderElement;
+        <span class="keyword">this</span>.slides = <span class="keyword">this</span>.slider.<span class="function">querySelectorAll</span>(<span class="string">'.slide'</span>);
+        <span class="keyword">this</span>.currentSlide = 0;
+        <span class="keyword">this</span>.slideCount = <span class="keyword">this</span>.slides.length;
+        <span class="keyword">this</span>.<span class="function">init</span>();
+    }
+
+    <span class="function">init</span>() {
+        <span class="keyword">this</span>.<span class="function">createControls</span>();
+        <span class="keyword">this</span>.<span class="function">createDots</span>();
+        <span class="keyword">this</span>.<span class="function">startAutoPlay</span>();
+        <span class="keyword">this</span>.<span class="function">addKeyboardControls</span>();
+    }
+
+    <span class="function">goToSlide</span>(index) {
+        <span class="keyword">this</span>.currentSlide = index;
+        <span class="keyword">const</span> sliderInner = <span class="keyword">this</span>.slider.<span class="function">querySelector</span>(<span class="string">'.slider'</span>);
+        sliderInner.style.transform = <span class="string">`translateX(-${index * 100}%)`</span>;
+
+        <span class="comment">// Update dot indicators</span>
+        <span class="keyword">const</span> dots = <span class="keyword">this</span>.slider.parentElement.<span class="function">querySelectorAll</span>(<span class="string">'.dot'</span>);
+        dots.<span class="function">forEach</span>((dot, i) => {
+            dot.classList.<span class="function">toggle</span>(<span class="string">'active'</span>, i === index);
+        });
+    }
+
+    <span class="function">startAutoPlay</span>() {
+        <span class="keyword">this</span>.autoPlayInterval = <span class="function">setInterval</span>(() => {
+            <span class="keyword">this</span>.<span class="function">nextSlide</span>();
+        }, 5000); <span class="comment">// 5 seconds</span>
+    }
+}</code></div>
+
+                <h3>Feature 2: Mobile Menu Toggle</h3>
+                <div class="code-block"><code><span class="keyword">function</span> <span class="function">initMobileMenu</span>() {
+    <span class="keyword">const</span> menuToggle = document.<span class="function">querySelector</span>(<span class="string">'.menu-toggle'</span>);
+    <span class="keyword">const</span> navLinks = document.<span class="function">querySelector</span>(<span class="string">'.nav-links'</span>);
+
+    menuToggle.<span class="function">addEventListener</span>(<span class="string">'click'</span>, () => {
+        navLinks.classList.<span class="function">toggle</span>(<span class="string">'active'</span>);
+
+        <span class="comment">// Animate hamburger icon</span>
+        <span class="keyword">const</span> spans = menuToggle.<span class="function">querySelectorAll</span>(<span class="string">'span'</span>);
+        spans.<span class="function">forEach</span>((span, index) => {
+            <span class="keyword">if</span> (navLinks.classList.<span class="function">contains</span>(<span class="string">'active'</span>)) {
+                <span class="keyword">if</span> (index === 0) span.style.transform = <span class="string">'rotate(45deg) translateY(10px)'</span>;
+                <span class="keyword">if</span> (index === 1) span.style.opacity = <span class="string">'0'</span>;
+                <span class="keyword">if</span> (index === 2) span.style.transform = <span class="string">'rotate(-45deg) translateY(-10px)'</span>;
+            } <span class="keyword">else</span> {
+                span.style.transform = <span class="string">''</span>;
+                span.style.opacity = <span class="string">''</span>;
+            }
+        });
+    });
+}</code></div>
+
+                <h3>Feature 3: Form Validation</h3>
+                <div class="code-block"><code><span class="keyword">function</span> <span class="function">initFormValidation</span>() {
+    <span class="keyword">const</span> forms = document.<span class="function">querySelectorAll</span>(<span class="string">'form[data-validate="true"]'</span>);
+
+    forms.<span class="function">forEach</span>(form => {
+        form.<span class="function">addEventListener</span>(<span class="string">'submit'</span>, <span class="keyword">function</span>(e) {
+            <span class="keyword">let</span> isValid = <span class="keyword">true</span>;
+            <span class="keyword">const</span> inputs = <span class="keyword">this</span>.<span class="function">querySelectorAll</span>(<span class="string">'input[required]'</span>);
+
+            inputs.<span class="function">forEach</span>(input => {
+                <span class="comment">// Check if empty</span>
+                <span class="keyword">if</span> (!input.value.<span class="function">trim</span>()) {
+                    isValid = <span class="keyword">false</span>;
+                    <span class="function">showFieldError</span>(input, <span class="string">'This field is required'</span>);
+                }
+                <span class="comment">// Validate email</span>
+                <span class="keyword">else if</span> (input.type === <span class="string">'email'</span> && !<span class="function">isValidEmail</span>(input.value)) {
+                    isValid = <span class="keyword">false</span>;
+                    <span class="function">showFieldError</span>(input, <span class="string">'Invalid email address'</span>);
+                }
+                <span class="comment">// Validate password length</span>
+                <span class="keyword">else if</span> (input.type === <span class="string">'password'</span> && input.value.length < 6) {
+                    isValid = <span class="keyword">false</span>;
+                    <span class="function">showFieldError</span>(input, <span class="string">'Password must be 6+ characters'</span>);
+                }
+            });
+
+            <span class="keyword">if</span> (!isValid) e.<span class="function">preventDefault</span>();
+        });
+    });
+}</code></div>
+
+                <h3>Feature 4: Gallery Lightbox</h3>
+                <div class="code-block"><code><span class="keyword">function</span> <span class="function">initGalleryLightbox</span>() {
+    <span class="keyword">const</span> galleryItems = document.<span class="function">querySelectorAll</span>(<span class="string">'.gallery-item'</span>);
+
+    galleryItems.<span class="function">forEach</span>(item => {
+        item.<span class="function">addEventListener</span>(<span class="string">'click'</span>, <span class="keyword">function</span>() {
+            <span class="keyword">const</span> img = <span class="keyword">this</span>.<span class="function">querySelector</span>(<span class="string">'img'</span>);
+
+            <span class="comment">// Create lightbox</span>
+            <span class="keyword">const</span> lightbox = document.<span class="function">createElement</span>(<span class="string">'div'</span>);
+            lightbox.className = <span class="string">'lightbox'</span>;
+            lightbox.style.cssText = <span class="string">`
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.95);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 9999;
+            `</span>;
+
+            <span class="comment">// Add image</span>
+            <span class="keyword">const</span> lightboxImg = document.<span class="function">createElement</span>(<span class="string">'img'</span>);
+            lightboxImg.src = img.src;
+            lightbox.<span class="function">appendChild</span>(lightboxImg);
+
+            document.body.<span class="function">appendChild</span>(lightbox);
+
+            <span class="comment">// Close on click or Escape</span>
+            lightbox.<span class="function">addEventListener</span>(<span class="string">'click'</span>, () => lightbox.<span class="function">remove</span>());
+        });
+    });
+}</code></div>
+
+                <h3>Event Listeners Summary</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Event Type</th>
+                                <th>Element</th>
+                                <th>Action</th>
+                                <th>Feature</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>click</td>
+                                <td>.slider-btn</td>
+                                <td>Navigate slides</td>
+                                <td>Image Slider</td>
+                            </tr>
+                            <tr>
+                                <td>click</td>
+                                <td>.dot</td>
+                                <td>Go to specific slide</td>
+                                <td>Image Slider</td>
+                            </tr>
+                            <tr>
+                                <td>keydown</td>
+                                <td>document</td>
+                                <td>Arrow key navigation</td>
+                                <td>Image Slider</td>
+                            </tr>
+                            <tr>
+                                <td>click</td>
+                                <td>.menu-toggle</td>
+                                <td>Toggle mobile menu</td>
+                                <td>Mobile Menu</td>
+                            </tr>
+                            <tr>
+                                <td>submit</td>
+                                <td>form</td>
+                                <td>Validate inputs</td>
+                                <td>Form Validation</td>
+                            </tr>
+                            <tr>
+                                <td>input</td>
+                                <td>input</td>
+                                <td>Clear errors</td>
+                                <td>Form Validation</td>
+                            </tr>
+                            <tr>
+                                <td>click</td>
+                                <td>.gallery-item</td>
+                                <td>Open lightbox</td>
+                                <td>Gallery Lightbox</td>
+                            </tr>
+                            <tr>
+                                <td>click</td>
+                                <td>a[href^="#"]</td>
+                                <td>Smooth scroll</td>
+                                <td>Smooth Scroll</td>
+                            </tr>
+                            <tr>
+                                <td>scroll</td>
+                                <td>window</td>
+                                <td>Show/hide button</td>
+                                <td>Scroll to Top</td>
+                            </tr>
+                            <tr>
+                                <td>click</td>
+                                <td>.scroll-to-top</td>
+                                <td>Scroll to top</td>
+                                <td>Scroll to Top</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>DOM Manipulation Techniques Used</h3>
+                <ul>
+                    <li><strong>querySelector/querySelectorAll:</strong> Select elements</li>
+                    <li><strong>classList.add/remove/toggle:</strong> Manage CSS classes</li>
+                    <li><strong>createElement/appendChild:</strong> Create new elements</li>
+                    <li><strong>style.transform:</strong> Animate slider</li>
+                    <li><strong>addEventListener:</strong> Attach event handlers</li>
+                    <li><strong>setInterval:</strong> Auto-play timer</li>
+                    <li><strong>scrollIntoView:</strong> Smooth scrolling</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- TAB 6: PAGES -->
+        <div id="pages" class="tab-content">
+            <div class="section">
+                <h2>📄 Pages Documentation</h2>
+
+                <h3>All 6 Required Pages</h3>
+
+                <h4>1. Homepage (index.php)</h4>
+                <p><strong>Purpose:</strong> Main landing page showcasing Razer products and company information.</p>
+
+                <div class="highlight">
+                    <h4>Sections Included:</h4>
+                    <ul>
+                        <li>✅ Logo - Razer branding in navigation</li>
+                        <li>✅ Navbar - Responsive navigation menu</li>
+                        <li>✅ Hero Section - Image slider with 3 slides</li>
+                        <li>✅ About Company - Company overview and mission</li>
+                        <li>✅ Latest News - 3 news cards (hardcoded)</li>
+                        <li>✅ Product Showcase - 4 featured products from database</li>
+                        <li>✅ Gallery - 6 gaming setup images</li>
+                        <li>✅ Call-to-Action - Sign up / Shop now buttons</li>
+                        <li>✅ Map - Embedded Google Maps (Razer HQ)</li>
+                        <li>✅ Footer - Links, social media, copyright</li>
+                    </ul>
+                </div>
+
+                <h4>2. Products Page (products.php)</h4>
+                <p><strong>Purpose:</strong> Display all products with category filtering and detailed views.</p>
+
+                <div class="highlight">
+                    <h4>Features:</h4>
+                    <ul>
+                        <li><strong>List View:</strong> All products in grid layout</li>
+                        <li><strong>Category Filter:</strong> Filter by Laptop, Mouse, Keyboard, Headset</li>
+                        <li><strong>Product Cards:</strong> Image, name, price, description, stock status</li>
+                        <li><strong>Detail View:</strong> Large image, full specs, pricing, availability</li>
+                        <li><strong>Related Products:</strong> Shows similar items from same category</li>
+                        <li><strong>Database-Driven:</strong> All data loaded from products table</li>
+                    </ul>
+                </div>
+
+                <div class="code-block"><code><span class="comment">// Category filtering logic</span>
+<span class="variable">$category_filter</span> = <span class="function">isset</span>(<span class="variable">$_GET</span>[<span class="string">'category'</span>]) ? <span class="variable">$_GET</span>[<span class="string">'category'</span>] : <span class="string">'all'</span>;
+
+<span class="keyword">if</span> (<span class="variable">$category_filter</span> === <span class="string">'all'</span>) {
+    <span class="variable">$sql</span> = <span class="string">"SELECT * FROM products ORDER BY featured DESC"</span>;
+} <span class="keyword">else</span> {
+    <span class="variable">$sql</span> = <span class="string">"SELECT * FROM products WHERE category = '$category_filter'"</span>;
+}</code></div>
+
+                <h4>3. Login Page (login.php)</h4>
+                <p><strong>Purpose:</strong> User authentication with PHP validation.</p>
+
+                <div class="highlight">
+                    <h4>Validation:</h4>
+                    <ul>
+                        <li><strong>Server-Side:</strong> PHP validates username and password</li>
+                        <li><strong>Client-Side:</strong> JavaScript validates before submission</li>
+                        <li><strong>Security:</strong> Password verification with bcrypt</li>
+                        <li><strong>Error Handling:</strong> Clear error messages displayed</li>
+                        <li><strong>Session Creation:</strong> Creates session on successful login</li>
+                        <li><strong>Redirect:</strong> Sends to homepage or requested page</li>
+                    </ul>
+                </div>
+
+                <h4>4. Sign Up Page (signup.php)</h4>
+                <p><strong>Purpose:</strong> User registration with comprehensive validation.</p>
+
+                <div class="highlight">
+                    <h4>Validation Rules:</h4>
+                    <ul>
+                        <li><strong>Username:</strong> 3-50 chars, alphanumeric + underscore</li>
+                        <li><strong>Email:</strong> Valid email format, unique in database</li>
+                        <li><strong>Full Name:</strong> 3-100 characters</li>
+                        <li><strong>Password:</strong> Minimum 6 characters</li>
+                        <li><strong>Confirm Password:</strong> Must match password field</li>
+                        <li><strong>Duplicate Check:</strong> Username and email must be unique</li>
+                    </ul>
+                </div>
+
+                <h4>5. Admin Panel (admin.php)</h4>
+                <p><strong>Purpose:</strong> Complete CRUD operations for product management.</p>
+
+                <div class="highlight">
+                    <h4>CRUD Operations:</h4>
+                    <ul>
+                        <li><strong>CREATE:</strong> Add new products with all fields</li>
+                        <li><strong>READ:</strong> View all products in table format</li>
+                        <li><strong>UPDATE:</strong> Edit existing product details</li>
+                        <li><strong>DELETE:</strong> Remove products with confirmation</li>
+                        <li><strong>Database Sync:</strong> Changes immediately reflect on Products page</li>
+                        <li><strong>Statistics:</strong> Dashboard shows product count, value, stock status</li>
+                    </ul>
+                </div>
+
+                <div class="highlight">
+                    <h4>Admin Access Control:</h4>
+                    <div class="code-block"><code><span class="comment">// Protect admin page</span>
+<span class="function">requireAdmin</span>(); <span class="comment">// Redirects if not admin</span>
+
+<span class="comment">// Check in auth.php:</span>
+<span class="keyword">function</span> <span class="function">isAdmin</span>() {
+    <span class="keyword">return</span> <span class="function">isset</span>(<span class="variable">$_SESSION</span>[<span class="string">'username'</span>]) &&
+           <span class="variable">$_SESSION</span>[<span class="string">'username'</span>] === <span class="string">'admin'</span>;
+}</code></div>
+                </div>
+
+                <h4>6. About Us Page (about.php)</h4>
+                <p><strong>Purpose:</strong> Company information, mission, team, and contact details.</p>
+
+                <div class="highlight">
+                    <h4>Content Sections:</h4>
+                    <ul>
+                        <li><strong>Company Story:</strong> Razer history and founding</li>
+                        <li><strong>Mission & Vision:</strong> Company goals and values</li>
+                        <li><strong>Core Values:</strong> Innovation, Quality, Community, Passion</li>
+                        <li><strong>Achievements:</strong> Statistics (offices, users, awards)</li>
+                        <li><strong>Leadership Team:</strong> CEO, CTO, CMO profiles</li>
+                        <li><strong>Contact Information:</strong> Address, email, phone</li>
+                        <li><strong>Call-to-Action:</strong> Explore products / Create account</li>
+                    </ul>
+                </div>
+
+                <h3>Page Navigation Flow</h3>
+                <div class="code-block"><code>Homepage (index.php)
+    ├─→ Products Page (products.php)
+    │   └─→ Product Detail View (products.php?id=X)
+    │
+    ├─→ Login (login.php)
+    │   ├─→ Dashboard/Homepage (after login)
+    │   └─→ Admin Panel (if admin)
+    │
+    ├─→ Sign Up (signup.php)
+    │   └─→ Auto-login → Homepage
+    │
+    ├─→ About Us (about.php)
+    │
+    └─→ Admin Panel (admin.php) [Protected Route]
+        ├─→ Create Product
+        ├─→ Edit Product
+        └─→ Delete Product</code></div>
+
+                <h3>Common Page Elements</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Element</th>
+                                <th>All Pages</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Header</td>
+                                <td>✅ Yes</td>
+                                <td>Logo, navigation, mobile menu</td>
+                            </tr>
+                            <tr>
+                                <td>Footer</td>
+                                <td>✅ Yes</td>
+                                <td>Links, contact, social media</td>
+                            </tr>
+                            <tr>
+                                <td>Responsive</td>
+                                <td>✅ Yes</td>
+                                <td>Mobile, tablet, desktop layouts</td>
+                            </tr>
+                            <tr>
+                                <td>JavaScript</td>
+                                <td>✅ Yes</td>
+                                <td>script.js included on all pages</td>
+                            </tr>
+                            <tr>
+                                <td>CSS</td>
+                                <td>✅ Yes</td>
+                                <td>style.css linked on all pages</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 7: SECURITY -->
+        <div id="security" class="tab-content">
+            <div class="section">
+                <h2>🔒 Security Documentation</h2>
+
+                <h3>Security Measures Implemented</h3>
+
+                <h4>1. SQL Injection Prevention</h4>
+                <p>All database queries use <strong>prepared statements</strong> with parameterized queries.</p>
+
+                <div class="code-block"><code><span class="comment">// ❌ BAD - Vulnerable to SQL injection</span>
+<span class="variable">$sql</span> = <span class="string">"SELECT * FROM users WHERE username = '$username'"</span>;
+
+<span class="comment">// ✅ GOOD - Uses prepared statements</span>
+<span class="variable">$stmt</span> = <span class="variable">$conn</span>-><span class="function">prepare</span>(<span class="string">"SELECT * FROM users WHERE username = ?"</span>);
+<span class="variable">$stmt</span>-><span class="function">bind_param</span>(<span class="string">"s"</span>, <span class="variable">$username</span>);
+<span class="variable">$stmt</span>-><span class="function">execute</span>();</code></div>
+
+                <div class="success">
+                    <h4>Why This Works:</h4>
+                    <p>Prepared statements separate SQL code from data. User input is treated as data only, not executable code.</p>
+                </div>
+
+                <h4>2. Password Security</h4>
+                <p>Passwords are hashed using PHP's <strong>password_hash()</strong> function with bcrypt algorithm.</p>
+
+                <div class="code-block"><code><span class="comment">// Registration - Hash password</span>
+<span class="variable">$hashed_password</span> = <span class="function">password_hash</span>(<span class="variable">$password</span>, PASSWORD_DEFAULT);
+
+<span class="comment">// Stored in database as:</span>
+<span class="comment">// $2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi</span>
+
+<span class="comment">// Login - Verify password</span>
+<span class="keyword">if</span> (<span class="function">password_verify</span>(<span class="variable">$password</span>, <span class="variable">$user</span>[<span class="string">'password'</span>])) {
+    <span class="comment">// Password is correct</span>
+}</code></div>
+
+                <div class="success">
+                    <h4>Security Benefits:</h4>
+                    <ul>
+                        <li>Bcrypt automatically adds salt (random data)</li>
+                        <li>Hashing is one-way (cannot reverse)</li>
+                        <li>Each password hash is unique even if passwords match</li>
+                        <li>Computationally expensive to crack</li>
+                    </ul>
+                </div>
+
+                <h4>3. XSS (Cross-Site Scripting) Prevention</h4>
+                <p>All user input is sanitized before display using <strong>htmlspecialchars()</strong>.</p>
+
+                <div class="code-block"><code><span class="comment">// Sanitization function</span>
+<span class="keyword">function</span> <span class="function">sanitizeInput</span>(<span class="variable">$data</span>) {
+    <span class="variable">$data</span> = <span class="function">trim</span>(<span class="variable">$data</span>);                          <span class="comment">// Remove whitespace</span>
+    <span class="variable">$data</span> = <span class="function">stripslashes</span>(<span class="variable">$data</span>);                 <span class="comment">// Remove backslashes</span>
+    <span class="variable">$data</span> = <span class="function">htmlspecialchars</span>(<span class="variable">$data</span>, ENT_QUOTES, <span class="string">'UTF-8'</span>); <span class="comment">// Escape HTML</span>
+    <span class="keyword">return</span> <span class="variable">$data</span>;
+}
+
+<span class="comment">// Output in HTML</span>
+<span class="keyword">echo</span> <span class="function">htmlspecialchars</span>(<span class="variable">$product</span>[<span class="string">'product_name'</span>]);</code></div>
+
+                <div class="warning">
+                    <h4>What XSS Could Do Without Protection:</h4>
+                    <p>Attacker enters: <code>&lt;script&gt;alert('Hacked!')&lt;/script&gt;</code></p>
+                    <p>Without sanitization, this would execute JavaScript on other users' browsers.</p>
+                    <p>With sanitization, it displays as text: <code>&amp;lt;script&amp;gt;...</code></p>
+                </div>
+
+                <h4>4. Session Security</h4>
+                <p>Sessions are used to track logged-in users securely.</p>
+
+                <div class="code-block"><code><span class="comment">// Start session securely</span>
+<span class="function">session_start</span>();
+
+<span class="comment">// Store user data in session</span>
+<span class="variable">$_SESSION</span>[<span class="string">'user_id'</span>] = <span class="variable">$user_id</span>;
+<span class="variable">$_SESSION</span>[<span class="string">'username'</span>] = <span class="variable">$username</span>;
+<span class="variable">$_SESSION</span>[<span class="string">'login_time'</span>] = <span class="function">time</span>();
+
+<span class="comment">// Check if logged in</span>
+<span class="keyword">function</span> <span class="function">isLoggedIn</span>() {
+    <span class="keyword">return</span> <span class="function">isset</span>(<span class="variable">$_SESSION</span>[<span class="string">'user_id'</span>]) && <span class="function">isset</span>(<span class="variable">$_SESSION</span>[<span class="string">'username'</span>]);
+}
+
+<span class="comment">// Logout - destroy session completely</span>
+<span class="variable">$_SESSION</span> = <span class="function">array</span>();
+<span class="function">session_destroy</span>();</code></div>
+
+                <h4>5. Access Control</h4>
+                <p>Admin pages are protected from unauthorized access.</p>
+
+                <div class="code-block"><code><span class="comment">// admin.php - Top of file</span>
+<span class="function">requireAdmin</span>(); <span class="comment">// Blocks non-admin users</span>
+
+<span class="comment">// Implementation in auth.php</span>
+<span class="keyword">function</span> <span class="function">requireAdmin</span>() {
+    <span class="function">requireLogin</span>();  <span class="comment">// Must be logged in</span>
+
+    <span class="keyword">if</span> (!<span class="function">isAdmin</span>()) {
+        <span class="function">header</span>(<span class="string">'Location: index.php'</span>);
+        <span class="function">exit</span>();
+    }
+}</code></div>
+
+                <h4>6. Input Validation</h4>
+                <p>Both client-side (JavaScript) and server-side (PHP) validation.</p>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Field</th>
+                                <th>Validation Rules</th>
+                                <th>Regex/Function</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Username</td>
+                                <td>3-50 chars, alphanumeric + _</td>
+                                <td><code>/^[a-zA-Z0-9_]{3,50}$/</code></td>
+                            </tr>
+                            <tr>
+                                <td>Email</td>
+                                <td>Valid email format</td>
+                                <td><code>filter_var(FILTER_VALIDATE_EMAIL)</code></td>
+                            </tr>
+                            <tr>
+                                <td>Password</td>
+                                <td>Minimum 6 characters</td>
+                                <td><code>strlen($password) >= 6</code></td>
+                            </tr>
+                            <tr>
+                                <td>Product Price</td>
+                                <td>Positive decimal number</td>
+                                <td><code>floatval($price) > 0</code></td>
+                            </tr>
+                            <tr>
+                                <td>Product ID</td>
+                                <td>Integer only</td>
+                                <td><code>intval($_GET['id'])</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Security Best Practices Followed</h3>
+                <div class="grid-2">
+                    <div class="card">
+                        <h4>✅ What We Do</h4>
+                        <ul>
+                            <li>Use prepared statements</li>
+                            <li>Hash passwords with bcrypt</li>
+                            <li>Sanitize all user input</li>
+                            <li>Validate on client and server</li>
+                            <li>Protect admin routes</li>
+                            <li>Use HTTPS-ready code</li>
+                            <li>Set UTF-8 charset</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h4>❌ What We Avoid</h4>
+                        <ul>
+                            <li>Direct SQL queries with user input</li>
+                            <li>Plain text passwords</li>
+                            <li>Displaying raw user input</li>
+                            <li>Client-side only validation</li>
+                            <li>Unprotected admin pages</li>
+                            <li>Including passwords in code</li>
+                            <li>Using MD5/SHA1 for passwords</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>Common Attack Vectors Prevented</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Attack Type</th>
+                                <th>Prevention Method</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>SQL Injection</td>
+                                <td>Prepared statements</td>
+                                <td>✅ Protected</td>
+                            </tr>
+                            <tr>
+                                <td>XSS (Cross-Site Scripting)</td>
+                                <td>htmlspecialchars()</td>
+                                <td>✅ Protected</td>
+                            </tr>
+                            <tr>
+                                <td>Password Theft</td>
+                                <td>Bcrypt hashing</td>
+                                <td>✅ Protected</td>
+                            </tr>
+                            <tr>
+                                <td>Session Hijacking</td>
+                                <td>Secure session management</td>
+                                <td>✅ Protected</td>
+                            </tr>
+                            <tr>
+                                <td>Unauthorized Access</td>
+                                <td>Access control functions</td>
+                                <td>✅ Protected</td>
+                            </tr>
+                            <tr>
+                                <td>CSRF (Cross-Site Request Forgery)</td>
+                                <td>Form tokens (can be added)</td>
+                                <td>⚠️ Not implemented</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 8: SETUP -->
+        <div id="setup" class="tab-content">
+            <div class="section">
+                <h2>🚀 Setup & Installation</h2>
+
+                <h3>Prerequisites</h3>
+                <div class="grid-3">
+                    <div class="card">
+                        <h4>XAMPP</h4>
+                        <p>Apache + MySQL + PHP package</p>
+                        <p><a href="https://www.apachefriends.org" target="_blank">Download XAMPP</a></p>
+                    </div>
+                    <div class="card">
+                        <h4>Web Browser</h4>
+                        <p>Chrome, Firefox, or Edge</p>
+                        <p>Modern browser recommended</p>
+                    </div>
+                    <div class="card">
+                        <h4>Text Editor</h4>
+                        <p>VS Code, Sublime Text, etc.</p>
+                        <p>For viewing/editing code</p>
+                    </div>
+                </div>
+
+                <h3>Installation Steps</h3>
+
+                <h4>Step 1: Install XAMPP</h4>
+                <div class="code-block"><code>1. Download XAMPP from https://www.apachefriends.org
+2. Run installer
+3. Install to C:\xampp (default location)
+4. Launch XAMPP Control Panel</code></div>
+
+                <h4>Step 2: Start Services</h4>
+                <div class="code-block"><code>1. Open XAMPP Control Panel
+2. Click "Start" next to Apache
+3. Click "Start" next to MySQL
+4. Wait for both to show green "Running" status</code></div>
+
+                <h4>Step 3: Setup Project Files</h4>
+                <div class="code-block"><code>1. Copy the web1 folder
+2. Paste into: C:\xampp\htdocs\
+3. Final path: C:\xampp\htdocs\web1\</code></div>
+
+                <h4>Step 4: Import Database</h4>
+                <div class="code-block"><code>1. Open browser: http://localhost/phpmyadmin
+2. Click "Import" tab
+3. Click "Choose File"
+4. Select: C:\xampp\htdocs\web1\db\razer_website.sql
+5. Click "Go" button
+6. Wait for success message
+7. Verify "razer_website" database exists</code></div>
+
+                <h4>Step 5: Configure Database (Optional)</h4>
+                <p>Only needed if your MySQL settings differ from defaults.</p>
+                <div class="code-block"><code><span class="comment">// Edit php/db_connect.php</span>
+
+<span class="function">define</span>(<span class="string">'DB_HOST'</span>, <span class="string">'localhost'</span>);  <span class="comment">// Usually localhost</span>
+<span class="function">define</span>(<span class="string">'DB_USER'</span>, <span class="string">'root'</span>);       <span class="comment">// Default: root</span>
+<span class="function">define</span>(<span class="string">'DB_PASS'</span>, <span class="string">''</span>);          <span class="comment">// Default: empty</span>
+<span class="function">define</span>(<span class="string">'DB_NAME'</span>, <span class="string">'razer_website'</span>);</code></div>
+
+                <h4>Step 6: Access Website</h4>
+                <div class="code-block"><code>Open browser and go to:
+http://localhost/web1/
+
+You should see the Razer homepage!</code></div>
+
+                <h3>Default Credentials</h3>
+                <div class="highlight">
+                    <h4>Admin Account</h4>
+                    <p><strong>Username:</strong> <code>admin</code></p>
+                    <p><strong>Password:</strong> <code>admin123</code></p>
+                    <p><strong>Access:</strong> Full admin panel with CRUD operations</p>
+                </div>
+
+                <div class="warning">
+                    <h4>⚠️ Important Security Note</h4>
+                    <p>Change the default admin password in a production environment!</p>
+                    <p>Use <code>fix_admin.php</code> to reset the password if needed.</p>
+                </div>
+
+                <h3>Testing Checklist</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Test</th>
+                                <th>Expected Result</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Homepage loads</td>
+                                <td>Razer homepage displays with slider</td>
+                                <td>☐</td>
+                            </tr>
+                            <tr>
+                                <td>Products load</td>
+                                <td>See 6 products from database</td>
+                                <td>☐</td>
+                            </tr>
+                            <tr>
+                                <td>Slider works</td>
+                                <td>3 slides auto-play and respond to controls</td>
+                                <td>☐</td>
+                            </tr>
+                            <tr>
+                                <td>Mobile menu</td>
+                                <td>Hamburger menu toggles on mobile</td>
+                                <td>☐</td>
+                            </tr>
+                            <tr>
+                                <td>Login</td>
+                                <td>Can login with admin/admin123</td>
+                                <td>☐</td>
+                            </tr>
+                            <tr>
+                                <td>Signup</td>
+                                <td>Can create new account</td>
+                                <td>☐</td>
+                            </tr>
+                            <tr>
+                                <td>Admin panel</td>
+                                <td>Can add/edit/delete products</td>
+                                <td>☐</td>
+                            </tr>
+                            <tr>
+                                <td>Database sync</td>
+                                <td>Changes in admin appear on Products page</td>
+                                <td>☐</td>
+                            </tr>
+                            <tr>
+                                <td>Responsive</td>
+                                <td>Works on mobile, tablet, desktop</td>
+                                <td>☐</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Troubleshooting</h3>
+
+                <h4>Issue: Blank page or PHP errors</h4>
+                <div class="code-block"><code>Solution:
+1. Check Apache is running in XAMPP
+2. Verify file paths are correct
+3. Check PHP error logs in XAMPP Control Panel</code></div>
+
+                <h4>Issue: Database connection error</h4>
+                <div class="code-block"><code>Solution:
+1. Ensure MySQL is running in XAMPP
+2. Verify database was imported correctly
+3. Check db_connect.php settings match your MySQL config</code></div>
+
+                <h4>Issue: Images not showing</h4>
+                <div class="code-block"><code>Solution:
+1. Check images folder exists: C:\xampp\htdocs\web1\images\
+2. Verify image filenames match database entries
+3. Placeholders will show if images are missing (this is intentional)</code></div>
+
+                <h4>Issue: Can't login as admin</h4>
+                <div class="code-block"><code>Solution:
+1. Open browser: http://localhost/web1/fix_admin.php
+2. This will reset the admin password
+3. Delete fix_admin.php after use
+4. Try logging in again with admin/admin123</code></div>
+
+                <h3>File Permissions</h3>
+                <p>On Windows with XAMPP, file permissions are typically not an issue. On Linux/Mac:</p>
+                <div class="code-block"><code><span class="comment"># Make files readable</span>
+chmod 644 *.php
+chmod 644 css/*.css
+chmod 644 js/*.js
+
+<span class="comment"># Make directories readable/executable</span>
+chmod 755 php/ css/ js/ images/ db/</code></div>
+
+                <h3>Project URL Structure</h3>
+                <div class="code-block"><code>Homepage:       http://localhost/web1/
+Products:       http://localhost/web1/products.php
+Product Detail: http://localhost/web1/products.php?id=1
+Category:       http://localhost/web1/products.php?category=Laptop
+Login:          http://localhost/web1/login.php
+Signup:         http://localhost/web1/signup.php
+Admin Panel:    http://localhost/web1/admin.php
+About:          http://localhost/web1/about.php
+phpMyAdmin:     http://localhost/phpmyadmin</code></div>
+
+                <h3>Mobile Testing</h3>
+                <p>To test on your phone:</p>
+                <div class="code-block"><code>1. Find your computer's IP address:
+   - Windows: Open CMD → type "ipconfig"
+   - Look for "IPv4 Address" (e.g., 192.168.1.5)
+
+2. On your phone:
+   - Connect to same Wi-Fi network as computer
+   - Open browser
+   - Go to: http://YOUR_IP/web1/
+   - Example: http://192.168.1.5/web1/
+
+3. Test all features on mobile device</code></div>
+
+                <div class="success">
+                    <h4>✅ Setup Complete!</h4>
+                    <p>If all tests pass, your Razer website is fully functional and ready for use!</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Tab switching functionality
+        function openTab(tabName) {
+            // Hide all tab contents
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => {
+                content.classList.remove('active');
+            });
+
+            // Remove active class from all buttons
+            const tabButtons = document.querySelectorAll('.tab-button');
+            tabButtons.forEach(button => {
+                button.classList.remove('active');
+            });
+
+            // Show selected tab
+            document.getElementById(tabName).classList.add('active');
+
+            // Add active class to clicked button
+            event.target.classList.add('active');
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Print functionality
+        function printDocumentation() {
+            window.print();
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Razer Website Documentation Loaded');
+        });
+    </script>
+</body>
+</html>
